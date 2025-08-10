@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{NOMBRE_MARCA}} — Inmobiliaria en {{CIUDAD}}, {{ESTADO}}</title>
+  <meta name="description" content="{{NOMBRE_MARCA}}: compra, venta, renta y administración de inmuebles en {{CIUDAD}}, {{ESTADO}}. Agenda tu visita y encuentra tu hogar ideal hoy." />
+  <link rel="canonical" href="https://example.com/" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta property="og:title" content="{{NOMBRE_MARCA}} — Tu hogar ideal en {{CIUDAD}}" />
+  <meta property="og:description" content="Compra, venta, renta y administración de propiedades en {{CIUDAD}}, {{ESTADO}}." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'><rect fill='%232563eb' width='100%' height='100%'/><text x='50%' y='50%' font-size='64' fill='white' font-family='Arial' text-anchor='middle' dominant-baseline='middle'>{{NOMBRE_MARCA}}</text></svg>" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{NOMBRE_MARCA}}" />
+  <meta name="twitter:description" content="Vende, compra o renta con {{NOMBRE_MARCA}} en {{CIUDAD}}, {{ESTADO}}." />
+  <style>
+    :root{--primary:#2563eb;--secondary:#f59e0b;--accent:#10b981;--bg:#0b1220;--card:#0f172a;--muted:#94a3b8;--text:#e2e8f0;--radius:16px;--shadow:0 10px 30px rgba(0,0,0,.25);--maxw:1100px}
+    html{scroll-behavior:smooth}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica Neue,Arial;line-height:1.5;color:var(--text);background:radial-gradient(1200px 600px at 10% -10%, rgba(37,99,235,.25), transparent 70%),radial-gradient(800px 500px at 110% -20%, rgba(16,185,129,.20), transparent 70%),linear-gradient(180deg,#0b1220,#0b1220 60%)}
+    a{color:inherit}img{max-width:100%;display:block}.container{max-width:var(--maxw);margin-inline:auto;padding:clamp(16px,2vw,24px)}
+    .skip-link{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip-link:focus{left:16px;top:16px;width:auto;height:auto;background:#fff;color:#000;padding:8px 12px;border-radius:8px}
+    .visually-hidden{position:absolute!important;clip:rect(1px,1px,1px,1px);clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap;border:0;padding:0;margin:-1px}
+    header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(148,163,184,.15)}
+    .nav{display:flex;align-items:center;gap:16px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.logo{inline-size:36px;block-size:36px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--accent));display:grid;place-items:center;color:#fff;font-weight:700}
+    .brand span{font-weight:700;letter-spacing:.3px}nav ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}nav a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--text)}nav a:hover,nav a:focus-visible{outline:none;background:rgba(148,163,184,.15)}.spacer{flex:1}.cta{display:none}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding-top:28px}.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.35);color:#d1fae5;border-radius:999px;padding:6px 12px;font-size:12px}
+    h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:.4em 0}.lead{color:var(--muted);font-size:clamp(15px,2.2vw,18px)}.actions{display:flex;gap:12px;margin-top:14px}
+    .btn{--bg:var(--primary);--fg:#fff;border:0;background:var(--bg);color:var(--fg);padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);cursor:pointer;text-decoration:none;font-weight:600}
+    .btn.secondary{--bg:transparent;--fg:var(--text);border:1px solid rgba(148,163,184,.35);box-shadow:none}.card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));border:1px solid rgba(148,163,184,.15);border-radius:var(--radius);padding:16px}
+    .grid{display:grid;gap:16px}.grid.cols-3{grid-template-columns:repeat(3,1fr)}.grid.cols-4{grid-template-columns:repeat(4,1fr)}.service{padding:16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(148,163,184,.12)}.service h3{margin:8px 0 6px;font-size:18px}.muted{color:var(--muted)}
+    .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.filters .field{display:grid;gap:6px}.filters label{font-size:12px;color:var(--muted)}.filters input,.filters select{background:#0a1222;color:var(--text);border:1px solid rgba(148,163,184,.25);padding:10px 12px;border-radius:10px}
+    .properties{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.prop{display:grid;grid-template-rows:auto 1fr auto;gap:8px;padding:10px;border:1px solid rgba(148,163,184,.15);border-radius:16px;background:rgba(255,255,255,.03)}.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.35);color:#fde68a;padding:4px 8px;border-radius:999px;font-size:12px}.tag{display:inline-flex;background:rgba(37,99,235,.2);border:1px solid rgba(37,99,235,.5);color:#bfdbfe;padding:2px 8px;border-radius:999px;font-size:12px}.prop h3{margin:.2em 0;font-size:18px}.price{font-weight:800;font-size:18px}.prop .meta{display:flex;gap:8px;flex-wrap:wrap;color:#cbd5e1;font-size:13px}.prop img{inline-size:100%;block-size:180px;object-fit:cover;border-radius:12px;border:1px solid rgba(148,163,184,.15)}
+    .avatar{inline-size:52px;block-size:52px;border-radius:50%;background:linear-gradient(135deg,var(--secondary),var(--accent));display:grid;place-items:center;font-weight:700}.team-card{display:flex;gap:12px;align-items:center;padding:12px;background:rgba(255,255,255,.03);border:1px solid rgba(148,163,184,.12);border-radius:14px}
+    form{display:grid;gap:10px}input,textarea{background:#0a1222;color:var(--text);border:1px solid rgba(148,163,184,.25);padding:12px;border-radius:10px}textarea{min-height:120px}.status{margin-top:8px}
+    footer{border-top:1px solid rgba(148,163,184,.15);margin-top:32px}.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+    .wa{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border:0;border-radius:999px;padding:12px 14px;text-decoration:none;box-shadow:var(--shadow)}.wa:focus-visible{outline:2px solid #fff;outline-offset:2px}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.properties{grid-template-columns:repeat(2,1fr)}nav ul{display:none}.cta{display:inline-flex}}
+    @media (max-width:520px){.grid.cols-3{grid-template-columns:1fr}.grid.cols-4{grid-template-columns:1fr 1fr}.properties{grid-template-columns:1fr}}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header>
+    <div class="container nav" role="navigation" aria-label="Principal">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <div class="logo" aria-hidden="true">HF</div>
+        <span>{{NOMBRE_MARCA}}</span>
+      </a>
+      <div class="spacer"></div>
+      <nav aria-label="Secciones">
+        <ul>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#propiedades">Propiedades</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <a class="btn cta" href="#contacto">Contactar</a>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section id="inicio" class="container hero" aria-labelledby="t-hero">
+      <div>
+        <span class="pill" aria-hidden="true">Inmobiliaria en {{CIUDAD}}, {{ESTADO}}</span>
+        <h1 id="t-hero">Tu próximo hogar con {{NOMBRE_MARCA}}</h1>
+        <p class="lead">Compra, venta, renta y administración de inmuebles con asesoría confiable. Explora propiedades verificadas en {{CIUDAD}} y zonas cercanas.</p>
+        <div class="actions" role="group" aria-label="Acciones principales">
+          <a class="btn" href="#propiedades">Explorar propiedades</a>
+          <a class="btn secondary" href="#contacto">Contactar agente</a>
+        </div>
+        <div class="card" style="margin-top:14px" aria-label="Propiedad destacada">
+          <strong>Destacada:</strong> Casa familiar en Americana — <span class="price">$2,850,000 MXN</span>
+          <div class="muted">3 recámaras · 2 baños · 145 m² · Guadalajara</div>
+        </div>
+      </div>
+      <div class="card" aria-hidden="true">
+        <img alt="Ilustración abstracta de vivienda" loading="lazy" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='520'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%232563eb'/><stop offset='1' stop-color='%2310b981'/></linearGradient></defs><rect width='100%' height='100%' fill='url(%23g)'/><circle cx='120' cy='120' r='90' fill='rgba(255,255,255,.15)'/><rect x='160' y='220' width='480' height='230' rx='24' fill='rgba(255,255,255,.1)' stroke='rgba(255,255,255,.35)'/></svg>">
+      </div>
+    </section>
+
+    <section id="servicios" class="container" aria-labelledby="t-serv">
+      <h2 id="t-serv">Servicios</h2>
+      <div class="grid cols-3">
+        <article class="service"><h3>Compra</h3><p class="muted">Te acompañamos en todo el proceso para adquirir tu vivienda ideal.</p></article>
+        <article class="service"><h3>Venta</h3><p class="muted">Estrategia, valuación y negociación para maximizar el valor de tu inmueble.</p></article>
+        <article class="service"><h3>Renta</h3><p class="muted">Gestión integral para propietarios e inquilinos.</p></article>
+        <article class="service"><h3>Administración</h3><p class="muted">Cobranza, mantenimiento y atención a inquilinos.</p></article>
+        <article class="service"><h3>Asesoría hipotecaria</h3><p class="muted">Te conectamos con especialistas para elegir el mejor crédito.</p></article>
+        <article class="service"><h3>Valuación</h3><p class="muted">Estimación profesional del valor de mercado.</p></article>
+      </div>
+    </section>
+
+    <section id="propiedades" class="container" aria-labelledby="t-props">
+      <h2 id="t-props">Propiedades</h2>
+      <form id="filters" class="filters" aria-describedby="filters-help">
+        <p id="filters-help" class="visually-hidden">Filtra por tipo, ciudad, rango de precio y recámaras. Cambia el orden por precio o recientes.</p>
+        <div class="field"><label for="f-tipo">Tipo</label>
+          <select id="f-tipo" name="tipo"><option value="">Todos</option><option value="venta">Venta</option><option value="renta">Renta</option></select>
+        </div>
+        <div class="field"><label for="f-ciudad">Ciudad</label>
+          <select id="f-ciudad" name="ciudad"></select>
+        </div>
+        <div class="field"><label for="f-min">Precio mín</label>
+          <input id="f-min" inputmode="numeric" pattern="[0-9]*" placeholder="0" />
+        </div>
+        <div class="field"><label for="f-max">Precio máx</label>
+          <input id="f-max" inputmode="numeric" pattern="[0-9]*" placeholder="5000000" />
+        </div>
+        <div class="field"><label for="f-rec">Recámaras</label>
+          <select id="f-rec" name="recamaras"><option value="">Todas</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select>
+        </div>
+        <div class="field"><label for="f-sort">Ordenar</label>
+          <select id="f-sort" name="orden"><option value="recientes">Recientes</option><option value="precio-asc">Precio ↑</option><option value="precio-desc">Precio ↓</option></select>
+        </div>
+        <button class="btn" type="submit">Aplicar</button>
+        <button class="btn secondary" type="button" id="btn-reset">Limpiar</button>
+      </form>
+      <div aria-live="polite" class="status muted" id="count">Mostrando 0 resultados</div>
+      <div class="properties" id="listado" role="list"></div>
+    </section>
+
+    <section id="equipo" class="container" aria-labelledby="t-team">
+      <h2 id="t-team">Nuestro equipo</h2>
+      <div class="grid cols-3">
+        <article class="team-card" role="listitem"><div class="avatar" aria-hidden="true">MD</div><div><strong>Mariana Domínguez</strong><div class="muted">Residencial de lujo</div></div></article>
+        <article class="team-card"><div class="avatar" aria-hidden="true">RS</div><div><strong>Ricardo Soto</strong><div class="muted">Terrenos y comercial</div></div></article>
+        <article class="team-card"><div class="avatar" aria-hidden="true">VC</div><div><strong>Valeria Castro</strong><div class="muted">Rentas & administración</div></div></article>
+        <article class="team-card"><div class="avatar" aria-hidden="true">JP</div><div><strong>Javier Pérez</strong><div class="muted">Primeras viviendas</div></div></article>
+        <article class="team-card"><div class="avatar" aria-hidden="true">SH</div><div><strong>Sofía Herrera</strong><div class="muted">Clientes internacionales</div></div></article>
+      </div>
+    </section>
+
+    <section id="contacto" class="container" aria-labelledby="t-contacto">
+      <h2 id="t-contacto">Contacto</h2>
+      <div class="grid cols-3">
+        <div class="card" style="grid-column: span 2;">
+          <form id="contact-form" action="{{PROVEEDOR_FORM_ACTION}}" method="POST" data-provider="{{PROVEEDOR_FORM}}" novalidate>
+            <label>Nombre<input name="nombre" id="cf-nombre" required aria-required="true" autocomplete="name" /></label>
+            <label>Email<input name="email" id="cf-email" type="email" required aria-required="true" autocomplete="email" /></label>
+            <label>Teléfono<input name="telefono" id="cf-tel" type="tel" inputmode="tel" autocomplete="tel" /></label>
+            <label>Mensaje<textarea name="mensaje" id="cf-msg" required aria-required="true"></textarea></label>
+            <button class="btn" type="submit">Enviar</button>
+            <div id="form-status" class="status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+        <div class="card">
+          <strong>Horario</strong>
+          <div class="muted">L–V 9:00–19:00 · S 10:00–14:00</div>
+          <hr style="border-color:rgba(148,163,184,.15)">
+          <strong>Contacto</strong>
+          <div class="muted">Correo: info@hogaresfelices.mx · Tel: +52 33 1234 5678</div>
+          <div class="muted">Dirección: Av. Chapultepec Sur 200, Americana, Guadalajara, Jal.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container foot" role="contentinfo">
+    <small>© <span id="year"></span> {{NOMBRE_MARCA}}. Todos los derechos reservados.</small>
+    <nav aria-label="Legal"><a href="#" class="muted">Aviso de privacidad</a> · <a href="#" class="muted">Términos</a></nav>
+  </footer>
+
+  <a id="btn-wa" class="wa" target="_blank" rel="noopener" aria-label="Chatear por WhatsApp">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.52 3.48A11.93 11.93 0 1 0 3.48 20.52L2 22l1.64-.45a11.93 11.93 0 0 0 16.88-16.88Z" stroke="white" stroke-width="2"/><path d="M16.5 13.5c-.3 1.3-1.7 1.9-2.3 2-.6.1-1.3.4-4-1.7-2.7-2.1-2.9-3.5-2.9-4.1 0-.6.2-1.2 1-1.9.8-.7.9-.6 1.3-.5.4.1.7 0 1 .8.3.9 1 2.1 1.1 2.2.1.1.1.3 0 .5-.2.4-.5.9-.7 1-.2.1-.4.3 0 .7.4.4 1.4 1.5 3.1 2.4 1.7.9 1.7.6 2 .3.3-.3.8-.9 1-.8.2.1 1.3.6 1.5.7.2.1.3.2.3.3Z" fill="white"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script type="application/ld+json" id="ld-agent">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"{{NOMBRE_MARCA}}","areaServed":"{{CIUDAD}}, {{ESTADO}}","address":{"@type":"PostalAddress","streetAddress":"Av. Chapultepec Sur 200","addressLocality":"{{CIUDAD}}","addressRegion":"{{ESTADO}}","postalCode":"44160","addressCountry":"MX"},"telephone":"+52 33 1234 5678","email":"info@hogaresfelices.mx"}</script>
+
+  <script defer>
+  var properties=[
+    {id:'GDL-001',titulo:'Casa familiar en Americana',tipo:'venta',precio:2850000,moneda:'MXN',ciudad:'Guadalajara',estado:'Jalisco',recamaras:3,banos:2,metros:145,publicado:'2025-07-20',destacada:true},
+    {id:'GDL-002',titulo:'Depto moderno en Providencia',tipo:'renta',precio:22000,moneda:'MXN',ciudad:'Guadalajara',estado:'Jalisco',recamaras:2,banos:2,metros:95,publicado:'2025-07-28'},
+    {id:'ZAP-003',titulo:'Casa nueva en Zapopan Norte',tipo:'venta',precio:3950000,moneda:'MXN',ciudad:'Zapopan',estado:'Jalisco',recamaras:3,banos:3,metros:180,publicado:'2025-07-05'},
+    {id:'TLA-004',titulo:'Loft céntrico en Tlaquepaque',tipo:'renta',precio:12500,moneda:'MXN',ciudad:'Tlaquepaque',estado:'Jalisco',recamaras:1,banos:1,metros:55,publicado:'2025-06-30'},
+    {id:'GDL-005',titulo:'PH con terraza en Chapultepec',tipo:'venta',precio:5250000,moneda:'MXN',ciudad:'Guadalajara',estado:'Jalisco',recamaras:2,banos:2,metros:160,publicado:'2025-06-15',destacada:true},
+    {id:'ZAP-006',titulo:'Casa en coto con amenidades',tipo:'venta',precio:3180000,moneda:'MXN',ciudad:'Zapopan',estado:'Jalisco',recamaras:3,banos:2,metros:150,publicado:'2025-07-10'},
+    {id:'GDL-007',titulo:'Estudio amueblado Americana',tipo:'renta',precio:9800,moneda:'MXN',ciudad:'Guadalajara',estado:'Jalisco',recamaras:1,banos:1,metros:38,publicado:'2025-07-30'},
+    {id:'TLA-008',titulo:'Casa colonial Tlaquepaque',tipo:'venta',precio:2650000,moneda:'MXN',ciudad:'Tlaquepaque',estado:'Jalisco',recamaras:2,banos:1,metros:120,publicado:'2025-05-22'},
+    {id:'TON-009',titulo:'Terreno en Tonalá (300m²)',tipo:'venta',precio:890000,moneda:'MXN',ciudad:'Tonalá',estado:'Jalisco',recamaras:0,banos:0,metros:300,publicado:'2025-07-01'},
+    {id:'GDL-010',titulo:'Casa con jardín en Jardines del Bosque',tipo:'venta',precio:4150000,moneda:'MXN',ciudad:'Guadalajara',estado:'Jalisco',recamaras:4,banos:3,metros:210,publicado:'2025-06-27'},
+    {id:'ZAP-011',titulo:'Depto vertical Andares',tipo:'renta',precio:38000,moneda:'MXN',ciudad:'Zapopan',estado:'Jalisco',recamaras:2,banos:2,metros:110,publicado:'2025-05-29'},
+    {id:'GDL-012',titulo:'Loft minimalista Santa Tere',tipo:'renta',precio:10500,moneda:'MXN',ciudad:'Guadalajara',estado:'Jalisco',recamaras:1,banos:1,metros:42,publicado:'2025-07-18'}
+  ];
+  function money(n,c){return new Intl.NumberFormat('es-MX',{style:'currency',currency:c||'MXN'}).format(n)}
+  function imgURI(id){return 'data:image/svg+xml;utf8,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%232563eb'/><stop offset='1' stop-color='%2310b981'/></linearGradient></defs><rect width='100%' height='100%' fill='url(%23g)'/><text x='50%' y='50%' font-size='32' fill='white' font-family='Arial' text-anchor='middle' dominant-baseline='middle'>"+id+"</text></svg>")}
+  var selCiudad=document.getElementById('f-ciudad');var ciudades=[...new Set(properties.map(function(p){return p.ciudad}))];selCiudad.innerHTML='<option value="">Todas</option>'+ciudades.map(function(c){return '<option value="'+c+'">'+c+'</option>'}).join('');
+  var listado=document.getElementById('listado');var count=document.getElementById('count');
+  function aplicarFiltros(){var tipo=document.getElementById('f-tipo').value;var ciudad=document.getElementById('f-ciudad').value;var min=parseInt(document.getElementById('f-min').value||'0',10);var max=parseInt(document.getElementById('f-max').value||'100000000',10);var rec=parseInt(document.getElementById('f-rec').value||'0',10);var sort=document.getElementById('f-sort').value;var res=properties.filter(function(p){return (!tipo||p.tipo===tipo)&&(!ciudad||p.ciudad===ciudad)&&p.precio>=min&&p.precio<=max&&p.recamaras>=rec});if(sort==='precio-asc')res.sort(function(a,b){return a.precio-b.precio});else if(sort==='precio-desc')res.sort(function(a,b){return b.precio-a.precio});else res.sort(function(a,b){return new Date(b.publicado)-new Date(a.publicado)});render(res)}
+  function render(items){listado.innerHTML=items.map(function(p){var whats='https://wa.me/'+encodeURIComponent('{{NUMERO_WHATSAPP}}')+'?text='+encodeURIComponent('{{MENSAJE_PREDEFINIDO}} — ID: '+p.id);return '<article class="prop" role="listitem">
+<img src="'+imgURI(p.id)+'" alt="'+p.titulo+'" loading="lazy" width="640" height="360" />
+<div>
+  <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+    <span class="badge">'+(p.destacada?'Destacada':'Disponible')+'</span>
+    <span class="tag">'+p.tipo.toUpperCase()+'</span>
+  </div>
+  <h3>'+p.titulo+'</h3>
+  <div class="price">'+money(p.precio,p.moneda)+'</div>
+  <div class="meta">'+p.ciudad+', '+p.estado+' · '+p.recamaras+' rec · '+p.banos+' baños · '+p.metros+' m²</div>
+</div>
+<div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+  <a class="btn secondary" href="'+whats+'" target="_blank" rel="noopener">Quiero más info</a>
+  <button class="btn" data-id="'+p.id+'" aria-label="Guardar como favorita">Favorita</button>
+</div>
+</article>'}).join('');count.textContent='Mostrando '+items.length+' resultado'+(items.length!==1?'s':'');injectOffersLD(items)}
+  document.getElementById('filters').addEventListener('submit',function(e){e.preventDefault();aplicarFiltros()});document.getElementById('btn-reset').addEventListener('click',function(){Array.from(document.querySelectorAll('#filters select, #filters input')).forEach(function(el){el.value=''});aplicarFiltros()});
+  listado.addEventListener('click',function(e){if(e.target.matches('button[data-id]')){var id=e.target.getAttribute('data-id');var key='hf_favs';var favs=new Set(JSON.parse(localStorage.getItem(key)||'[]'));if(favs.has(id))favs.delete(id);else favs.add(id);localStorage.setItem(key,JSON.stringify(Array.from(favs)));e.target.textContent=favs.has(id)?'Favorita ✓':'Favorita';e.target.setAttribute('aria-pressed',favs.has(id))}});
+  var btnWA=document.getElementById('btn-wa');var waURL='https://wa.me/'+encodeURIComponent('{{NUMERO_WHATSAPP}}')+'?text='+encodeURIComponent('{{MENSAJE_PREDEFINIDO}}');btnWA.href=waURL;
+  var form=document.getElementById('contact-form');var statusEl=document.getElementById('form-status');form.addEventListener('submit',function(e){e.preventDefault();statusEl.textContent='';var email=document.getElementById('cf-email').value.trim();var nombre=document.getElementById('cf-nombre').value.trim();var mensaje=document.getElementById('cf-msg').value.trim();if(email.indexOf('@')===-1||email.indexOf('.')===-1){statusEl.textContent='Por favor ingresa un email válido.';statusEl.role='alert';return}if(!nombre||!mensaje){statusEl.textContent='Completa nombre y mensaje.';statusEl.role='alert';return}try{if(form.action&&form.action.indexOf('{{PROVEEDOR_FORM_ACTION}}')===-1){var fd=new FormData(form);fetch(form.action,{method:'POST',body:fd,headers:{Accept:'application/json'}}).then(function(res){if(res.ok){form.reset();statusEl.textContent='¡Gracias! Te contactaremos pronto.'}else{throw new Error('Error al enviar')}}).catch(function(){statusEl.textContent='No se pudo enviar (verifica el endpoint).';statusEl.role='alert'});return}}catch(err){statusEl.textContent='No se pudo enviar (verifica el endpoint).';statusEl.role='alert';return}window.location.href='mailto:info@hogaresfelices.mx?subject=Contacto%20web&body='+encodeURIComponent('Nombre: '+nombre+'%0AEmail: '+email+'%0ATeléfono: '+document.getElementById('cf-tel').value+'%0AMensaje: '+mensaje)});
+  function injectOffersLD(items){var scriptId='ld-offers';var old=document.getElementById(scriptId);if(old)old.remove();var offers=items.map(function(p){return{"@type":"Offer","price":p.precio,"priceCurrency":p.moneda,"availability":"https://schema.org/InStock","itemOffered":{"@type":"Product","name":p.titulo,"sku":p.id,"additionalProperty":[{"@type":"PropertyValue","name":"Tipo","value":p.tipo},{"@type":"PropertyValue","name":"Ciudad","value":p.ciudad},{"@type":"PropertyValue","name":"Recámaras","value":String(p.recamaras)},{"@type":"PropertyValue","name":"Baños","value":String(p.banos)},{"@type":"PropertyValue","name":"Metros","value":String(p.metros)}]}}});var ld={"@context":"https://schema.org","@graph":offers};var s=document.createElement('script');s.type='application/ld+json';s.id=scriptId;s.textContent=JSON.stringify(ld);document.body.appendChild(s)}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out',fill:'forwards'});obs.unobserve(e.target)}})},{threshold:.08});Array.from(document.querySelectorAll('.service, .prop, .team-card')).forEach(function(el){obs.observe(el)})}
+  document.getElementById('year').textContent=new Date().getFullYear();aplicarFiltros();
+  </script>
+
+  <!-- Botpress WebChat (una sola vez) -->
+  <script src="https://cdn.botpress.cloud/webchat/v3.2/inject.js" defer></script>
+  <script src="https://files.bpcontent.cloud/2025/08/10/16/20250810162147-99BNR9D3.js" defer></script>
+</body>
+</html>
